@@ -9,10 +9,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.vozi001.ui.theme.VoziBlue
+// Importaciones actualizadas para eliminar VoziBlue y usar la nueva paleta
+import com.example.vozi001.ui.theme.VoziOrange
 import com.example.vozi001.ui.theme.VoziWhite
+import com.example.vozi001.ui.theme.VoziBlack
+import com.example.vozi001.ui.theme.VoziGray
 
 @Composable
 fun HomeScreen(
@@ -35,7 +37,11 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = VoziOrange,
+                contentColor = VoziWhite
+            )
         ) {
             Column(
                 modifier = Modifier.padding(16.dp)
@@ -56,16 +62,23 @@ fun HomeScreen(
         Text(
             text = "Sesiones Recientes",
             style = MaterialTheme.typography.titleMedium,
+            color = VoziBlack,
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
-        LazyColumn {
+        LazyColumn(
+            modifier = Modifier.weight(1f)
+        ) {
             items(recentSessions) { session ->
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = VoziWhite,
+                        contentColor = VoziBlack
+                    )
                 ) {
                     Row(
                         modifier = Modifier.padding(16.dp),
@@ -74,7 +87,8 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Default.Mic,
                             contentDescription = "Sesión",
-                            modifier = Modifier.size(24.dp)
+                            modifier = Modifier.size(24.dp),
+                            tint = VoziOrange
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
@@ -84,6 +98,23 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+
+        // Botón flotante o de acción para grabar
+        Button(
+            onClick = onStartRecording,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
+                .padding(top = 16.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = VoziOrange,
+                contentColor = VoziWhite
+            )
+        ) {
+            Icon(Icons.Default.Mic, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text("NUEVA GRABACIÓN")
         }
     }
 }

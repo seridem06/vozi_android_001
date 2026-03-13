@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.example.vozi001.ui.theme.VoziBlue
 import com.example.vozi001.ui.theme.VoziWhite
 
 @Composable
@@ -74,7 +73,6 @@ fun BottomNavBar(
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = VoziWhite,
                     selectedTextColor = VoziWhite,
-                    indicatorColor = VoziBlue,
                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                 )

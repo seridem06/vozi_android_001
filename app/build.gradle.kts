@@ -9,12 +9,12 @@ plugins {
 android {
     namespace = "com.example.vozi001"
     compileSdk = 35  // CAMBIO: Bajar a 34 (más estable)
-    buildToolsVersion = "34.0.0"
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
         applicationId = "com.example.vozi001"
         minSdk = 24
-        targetSdk = 34  // CAMBIO: Bajar a 34
+        targetSdk = 35  // CAMBIO: Bajar a 34
         versionCode = 1
         versionName = "1.0"
 

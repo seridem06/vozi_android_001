@@ -1,6 +1,6 @@
 package com.example.vozi001.ui.composables
 
-
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExitToApp
@@ -15,8 +15,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.vozi001.ui.theme.VoziBlue
+// IMPORTACIONES CORREGIDAS
+import com.example.vozi001.ui.theme.VoziOrange
 import com.example.vozi001.ui.theme.VoziWhite
+import com.example.vozi001.ui.theme.VoziBlack
+import com.example.vozi001.ui.theme.VoziLightGray // Falta esta importación
 
 @Composable
 fun MainScreen(
@@ -26,6 +29,7 @@ fun MainScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(VoziLightGray) // Ahora funcionará con la importación arriba
             .padding(16.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -38,7 +42,7 @@ fun MainScreen(
                 .height(60.dp)
                 .padding(bottom = 20.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = VoziBlue,
+                containerColor = VoziOrange,
                 contentColor = VoziWhite
             )
         ) {
@@ -75,14 +79,16 @@ fun MainScreen(
 
         Text(
             text = "¡Bienvenido a V😊ZI!",
-            style = MaterialTheme.typography.headlineLarge
+            style = MaterialTheme.typography.headlineLarge,
+            color = VoziOrange
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = "Has iniciado sesión exitosamente",
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            color = VoziBlack
         )
     }
 }

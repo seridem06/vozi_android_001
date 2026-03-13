@@ -10,8 +10,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.vozi001.ui.theme.VoziBlue
+// Importaciones actualizadas: se elimina VoziBlue, se añade VoziOrange y VoziBlack
+import com.example.vozi001.ui.theme.VoziOrange
 import com.example.vozi001.ui.theme.VoziWhite
+import com.example.vozi001.ui.theme.VoziBlack
 
 @Composable
 fun RegistrationSuccessScreen(
@@ -28,7 +30,7 @@ fun RegistrationSuccessScreen(
             imageVector = Icons.Filled.CheckCircle,
             contentDescription = "Registro exitoso",
             modifier = Modifier.size(80.dp),
-            tint = Color.Green
+            tint = Color(0xFF4CAF50) // Verde estándar para éxito
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -36,7 +38,7 @@ fun RegistrationSuccessScreen(
         Text(
             text = "¡Registro Exitoso!",
             style = MaterialTheme.typography.headlineLarge,
-            color = VoziBlue,
+            color = VoziOrange, // Cambio de Azul a Naranja
             textAlign = TextAlign.Center
         )
 
@@ -46,7 +48,7 @@ fun RegistrationSuccessScreen(
             text = "Tu cuenta ha sido creada exitosamente.\nAhora puedes iniciar sesión con tus credenciales.",
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
-            color = Color.Gray
+            color = VoziBlack // Uso de negro definido en el tema
         )
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -57,7 +59,7 @@ fun RegistrationSuccessScreen(
                 .fillMaxWidth()
                 .height(56.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = VoziBlue,
+                containerColor = VoziOrange, // Cambio de Azul a Naranja
                 contentColor = VoziWhite
             )
         ) {

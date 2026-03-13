@@ -1,5 +1,6 @@
 package com.example.vozi001.ui.composables
 
+import androidx.compose.foundation.background // IMPORTACIÓN REQUERIDA
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -15,14 +16,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.example.vozi001.ui.theme.VoziBlue
+import com.example.vozi001.ui.theme.VoziOrange
 import com.example.vozi001.ui.theme.VoziWhite
 import com.example.vozi001.ui.theme.VoziBlack
+import com.example.vozi001.ui.theme.VoziGray
+import com.example.vozi001.ui.theme.VoziLightGray // IMPORTACIÓN REQUERIDA
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegistrationScreen(
-    onRegisterClicked: (String, String, String, String) -> Unit, // Ahora con rol
+    onRegisterClicked: (String, String, String, String) -> Unit,
     onBackClicked: () -> Unit
 ) {
     var name by remember { mutableStateOf("") }
@@ -37,9 +40,9 @@ fun RegistrationScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(VoziLightGray) // Ahora resolverá correctamente
             .padding(16.dp)
     ) {
-        // Botón para regresar al login
         IconButton(
             onClick = onBackClicked,
             modifier = Modifier.align(Alignment.Start)
@@ -47,7 +50,7 @@ fun RegistrationScreen(
             Icon(
                 imageVector = Icons.Default.ArrowBack,
                 contentDescription = "Regresar al login",
-                tint = VoziBlue
+                tint = VoziOrange
             )
         }
 
@@ -56,7 +59,7 @@ fun RegistrationScreen(
         Text(
             text = "Crear Cuenta",
             style = MaterialTheme.typography.headlineLarge,
-            color = VoziBlue,
+            color = VoziOrange,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
 
@@ -71,21 +74,20 @@ fun RegistrationScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Selector de Rol
         Text(
             text = "Tipo de Usuario",
             style = MaterialTheme.typography.bodyMedium,
@@ -114,15 +116,15 @@ fun RegistrationScreen(
                     .fillMaxWidth()
                     .menuAnchor(),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = VoziBlue,
-                    unfocusedTextColor = VoziBlue,
-                    cursorColor = VoziBlue,
+                    focusedTextColor = VoziBlack,
+                    unfocusedTextColor = VoziBlack,
+                    cursorColor = VoziOrange,
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
-                    focusedBorderColor = VoziBlue,
-                    unfocusedBorderColor = VoziBlack,
-                    focusedLabelColor = VoziBlue,
-                    unfocusedLabelColor = VoziBlack
+                    focusedBorderColor = VoziOrange,
+                    unfocusedBorderColor = VoziGray,
+                    focusedLabelColor = VoziOrange,
+                    unfocusedLabelColor = VoziGray
                 )
             )
 
@@ -165,15 +167,15 @@ fun RegistrationScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -190,21 +192,20 @@ fun RegistrationScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = {
                 val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                val description = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña"
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(imageVector = image, description, tint = VoziBlack)
+                    Icon(imageVector = image, contentDescription = null, tint = VoziGray)
                 }
             },
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -221,21 +222,20 @@ fun RegistrationScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             trailingIcon = {
                 val image = if (confirmPasswordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                val description = if (confirmPasswordVisible) "Ocultar contraseña" else "Mostrar contraseña"
                 IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
-                    Icon(imageVector = image, description, tint = VoziBlack)
+                    Icon(imageVector = image, contentDescription = null, tint = VoziGray)
                 }
             },
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -246,13 +246,11 @@ fun RegistrationScreen(
             onClick = {
                 if (password == confirmPassword) {
                     onRegisterClicked(name, email, password, selectedRole)
-                } else {
-                    // Aquí podrías mostrar un Toast o mensaje de error
                 }
             },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
-                containerColor = VoziBlue,
+                containerColor = VoziOrange,
                 contentColor = VoziWhite
             )
         ) {

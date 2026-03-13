@@ -1,28 +1,18 @@
 package com.example.vozi001.ui.composables.roles
 
-
 import androidx.compose.foundation.layout.padding
-
 import androidx.compose.material.icons.Icons
-
 import androidx.compose.material.icons.filled.Mic
-
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-
-import androidx.compose.ui.Modifier
-
-import com.example.vozi001.ui.theme.VoziBlue
-import com.example.vozi001.ui.theme.VoziWhite
-
 import androidx.compose.material3.*
-
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.vozi001.navigation.BottomNavBar
 import com.example.vozi001.navigation.NavGraph
-
+// IMPORTACIONES REQUERIDAS PARA LA PALETA
+import com.example.vozi001.ui.theme.VoziOrange
+import com.example.vozi001.ui.theme.VoziWhite
+import com.example.vozi001.ui.theme.VoziLightGray // IMPORTACIÓN FALTANTE AGREGADA
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,6 +23,7 @@ fun ChildMainScreen(
     val navController = rememberNavController()
 
     Scaffold(
+        containerColor = VoziLightGray, // Ahora resolverá correctamente
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -42,7 +33,7 @@ fun ChildMainScreen(
                     )
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = VoziBlue,
+                    containerColor = VoziOrange,
                     titleContentColor = VoziWhite,
                     navigationIconContentColor = VoziWhite,
                     actionIconContentColor = VoziWhite
@@ -55,7 +46,7 @@ fun ChildMainScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onStartRecording,
-                containerColor = VoziBlue,
+                containerColor = VoziOrange,
                 contentColor = VoziWhite
             ) {
                 Icon(

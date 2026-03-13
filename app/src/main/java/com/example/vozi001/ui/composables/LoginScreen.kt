@@ -15,9 +15,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.example.vozi001.ui.theme.VoziBlue
+import androidx.compose.foundation.background
+// Importaciones actualizadas según tu nuevo Color.kt
+import com.example.vozi001.ui.theme.VoziOrange
 import com.example.vozi001.ui.theme.VoziWhite
 import com.example.vozi001.ui.theme.VoziBlack
+import com.example.vozi001.ui.theme.VoziGray
+import com.example.vozi001.ui.theme.VoziLightGray
 
 @Composable
 fun LoginScreen(
@@ -34,6 +38,7 @@ fun LoginScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(VoziLightGray)
             .padding(16.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -41,7 +46,7 @@ fun LoginScreen(
         Text(
             text = "Bienvenido a VOZI",
             style = MaterialTheme.typography.headlineLarge,
-            color = VoziBlue
+            color = VoziOrange
         )
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -55,15 +60,15 @@ fun LoginScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -78,15 +83,15 @@ fun LoginScreen(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -105,19 +110,19 @@ fun LoginScreen(
                 val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
                 val description = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña"
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(imageVector = image, contentDescription = description, tint = VoziBlack)
+                    Icon(imageVector = image, contentDescription = description, tint = VoziGray)
                 }
             },
             colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = VoziBlue,
-                unfocusedTextColor = VoziBlue,
-                cursorColor = VoziBlue,
+                focusedTextColor = VoziBlack,
+                unfocusedTextColor = VoziBlack,
+                cursorColor = VoziOrange,
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,
-                focusedBorderColor = VoziBlue,
-                unfocusedBorderColor = VoziBlack,
-                focusedLabelColor = VoziBlue,
-                unfocusedLabelColor = VoziBlack
+                focusedBorderColor = VoziOrange,
+                unfocusedBorderColor = VoziGray,
+                focusedLabelColor = VoziOrange,
+                unfocusedLabelColor = VoziGray
             )
         )
 
@@ -128,7 +133,7 @@ fun LoginScreen(
             onClick = { onLoginClicked(email, password) },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
-                containerColor = VoziBlue,
+                containerColor = VoziOrange,
                 contentColor = VoziWhite
             )
         ) {
@@ -141,7 +146,7 @@ fun LoginScreen(
                 onRegisterClicked(name, email, password)
             }
         ) {
-            Text("¿No tienes cuenta? Regístrate", color = VoziBlue)
+            Text("¿No tienes cuenta? Regístrate", color = VoziOrange)
         }
 
         // --- BOTÓN DE CERRAR SESIÓN ---
@@ -154,8 +159,8 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .height(50.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = Color(0xFFE3F2FD),
-                    contentColor = VoziBlue
+                    containerColor = VoziLightGray,
+                    contentColor = VoziOrange
                 ),
                 border = ButtonDefaults.outlinedButtonBorder
             ) {
